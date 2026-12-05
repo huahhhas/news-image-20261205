@@ -8,6 +8,7 @@ byte-identical file (fixed palette, fixed layout, zlib level 9).
 Usage: python3 main.py [output_path]   (default: entry.png)
 """
 
+import os
 import struct
 import sys
 import zlib
@@ -366,7 +367,10 @@ def png_bytes(c):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "entry.png"
+    if len(sys.argv) > 1:
+        out = sys.argv[1]
+    else:
+        out = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "."), "entry.png")
     data = png_bytes(draw())
     with open(out, "wb") as f:
         f.write(data)
